@@ -1,0 +1,31 @@
+{
+  "cue_path": "FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).cue",
+  "cue_name": "FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).cue",
+  "bin_name": "FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).bin",
+  "track_count": 1,
+  "data_track_size": 536100768,
+  "data_track_md5": "82fffc062412faf8725526ea5235f894",
+  "data_track_sha1": "7e9f035c102da8ab62726d9d0efdfab0197913bc",
+  "data_track_crc32": "ba136e4d",
+  "boot_exe": "SLES_009.14",
+  "serial": "SLES-00914",
+  "serial_exe": "SLES_009.14",
+  "volume_id": "",
+  "display_name": "FIFA98",
+  "load_address": "0x80011800",
+  "entry_pc": "0x80014FB8",
+  "text_size": "0x0003D000",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "a368ccceefb1414ba6342291f526fc9a840f7e7e747e1888ceb94926157e5f41",
+  "boot_exe_sha256": "dcb426566cb9f37d1e7fecf2f8c9a90d8198fcdbc33fcdfd143fac4cf9254644",
+  "seed_count": 645,
+  "warnings": [
+    "cue has only 1 TRACK: Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

@@ -1,0 +1,85 @@
+[game]
+name = "FIFA98"
+id = "SLES-00914"
+players = 2
+exe = "disc/SLES_009.14"
+# The disc image path is per machine: set it in the launcher, which saves it
+# to settings.toml next to the executable ([disc] path), or pass --disc.
+load_address = "0x80011800"
+entry_pc = "0x80014FB8"
+text_size = "0x0003D000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).bin"
+cue_name = "FIFA - Road to World Cup 98 (Europe) (En,Fr,De,Es,Nl,Sv).cue"
+boot_exe = "SLES_009.14"
+known_sizes = [536100768]
+known_md5 = [
+  "82fffc062412faf8725526ea5235f894",
+]
+known_sha1 = [
+  "7e9f035c102da8ab62726d9d0efdfab0197913bc",
+]
+known_crc32 = [
+  "ba136e4d",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "FIFA98 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+# No aspect_ratio: widescreen is mod-owned on PSX (the runtime clamps this key
+# to 4:3); the Widescreen package in mods/preloaded selects 16:9 or Fit.
+# Game default resolution: the monitor's pixel height instead of the PS1's 240
+# lines. A fresh profile starts at the Internal resolution setting's 4x.
+internal_resolution = "display"
+# The framework's "Best" preset; the launcher's Display and PGXP pages
+# override any of these per player.
+antialiasing = true
+antialiasing_mode = "fxaa_hq"
+# "stable" filters PGXP-tracked 3D geometry and keeps 2D sprites and the HUD
+# on nearest, so scoreboard and menu text stay sharp at high resolutions.
+texture_filtering = "stable"
+texture_lod = "mipmap"
+anisotropic_filtering = 16
+fmv_filter = "bicubic"
+fmv_chroma_smoothing = true
+dithering = "fine"
+accurate_blending = true
+geometry_correction = true
+perspective_texturing = true
+
+# Screen-space trivial rejects in the match engine (BECODE.BIN, loaded at
+# 0x8005AE28). The game draws at 512x256 with the GTE offset at (256,128).
+# Pitch, stands, boards and markings are emitted past the screen and left to
+# GPU clipping; only the per-object visibility pass (0x800D9E74) rejects by
+# screen X. Each site widens by the live native-wide margin and is identity
+# at 4:3.
+[widescreen.cull]
+# Per-object visibility: an object is drawn while -r < screen X < width + r,
+# r being its projected radius. The left bound is `negu a1,v1` and the right
+# adds r to the screen width loaded from 0x80049560.
+negsub_sites = ["0x800D9F98"]
+clip_edge_x_load_sites = ["0x800D9FAC"]
+clip_edge_width = 512
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see psxrecomp/docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "a368ccceefb1414ba6342291f526fc9a840f7e7e747e1888ceb94926157e5f41"
